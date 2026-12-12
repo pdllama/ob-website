@@ -10,7 +10,8 @@
         "nav_link": "https://funlearn-website.netlify.app",
         "start_date": "2026-05-25T00:00:00.000Z",
         "end_date": "2026-06-07T00:00:00.000Z",
-        "technologies": ["React", "Typescript", "React Router", "Tailwind"]
+        "technologies": ["React", "Typescript", "React Router", "Tailwind", "Figma"],
+        "developed_skills": ["Prototyping", "Persona Creation", "Storyboarding"]
     },
     {
         "title": "Memory Maze",
@@ -23,7 +24,8 @@
         "nav_link": "https://memorymazegame.netlify.app",
         "start_date": "2026-06-08T00:00:00.000Z",
         "end_date": "2026-06-21T00:00:00.000Z",
-        "technologies": ["React", "Typescript", "Tailwind"]
+        "technologies": ["React", "Typescript", "Tailwind", "Figma"],
+        "developed_skills": ["Javascript", "Gestalt Principles", "Visual Design", "Prototyping", "Storyboarding"]
     },
     {
         "title": "Cat Mart",
@@ -36,7 +38,8 @@
         "nav_link": "https://cat-mart.netlify.app/",
         "start_date": "2026-06-22T00:00:00.000Z",
         "end_date": "2026-07-05T00:00:00.000Z",
-        "technologies": ["React", "Material UI", "React Router", "Tailwind"]
+        "technologies": ["React", "Material UI", "React Router", "Tailwind"],
+        "developed_skills": ["Interactive Processes", "Verbal Communication", "Usability Heuristics"]
     },
     {
         "title": "Childcare Analytics",
@@ -49,6 +52,22 @@
         "nav_link": "https://childcare-analytics.netlify.app/",
         "start_date": "2026-07-06T00:00:00.000Z",
         "end_date": "2026-07-19T00:00:00.000Z",
-        "technologies": ["React", "React Recharts", "Typescript", "Tailwind"]
+        "technologies": ["React", "React Recharts", "Typescript", "Tailwind"],
+        "developed_skills": ["Three C's", "Internationalization"]
+    },
+    {
+        "title": "Pokellections",
+        "key": "pokellections",
+        "tags": ["software_dev"],
+        "description": "Pokellections is a large web application to manage niche types of pokemon collections. It utilizes a MERN stack and separates frontend and backend into separate servers.",
+        "long_desc": "Pokellections began as a simple idea: provide a portal to manage a specific type of pokemon collection that is largely managed through google sheets. This was my first project so the focus was mainly on learning, but I quickly grew ambitious with the project and poured a lot of time and effort. It utilizes popular web and data technologies like Express, MongoDB, and React. Now, the app serves over 50+ users with updates still coming out today.",
+        "img_alt": "a collection of apricorn pokeballs in a circle",
+        "github": "https://github.com/pdllama/ProjectPC",
+        "nav_link": "https://pokellections.koyeb.app/",
+        "start_date": "2023-09-01T00:00:00.000Z",
+        "end_date": "present",
+        "technologies": ["React", "React Router", "React MUI", "React Redux", "Node", "Express", "MongoDB", "Google Sheets API"],
+        "developed_skills": ["Application/Systems Design", "Database Design", "API Design", "REST API", "State/Store Management", "Deployment"]
     }
+    
 ]

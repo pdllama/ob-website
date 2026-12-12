@@ -1,0 +1,103 @@
+/* Fake shell window shown in the main content area while a project page "builds" (see terminalloader.tsx). */
+
+.terminal-loader {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 1400px;
+    height: clamp(420px, 70svh, 680px);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    background: #070907;
+    color: var(--accent);
+    font-family: var(--mono);
+    text-align: start;
+    /* faint accent glow along the edges, inside and out */
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow:
+        0 0 24px 1px color-mix(in srgb, var(--accent) 18%, transparent),
+        inset 0 0 48px 4px color-mix(in srgb, var(--accent) 18%, transparent),
+        inset 0 0 120px 12px color-mix(in srgb, var(--accent) 6%, transparent);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* subtle CRT scanlines over everything */
+.terminal-loader::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 2px,
+        rgba(0, 0, 0, 0.22) 2px 3px
+    );
+}
+
+.terminal-loader.is-exiting {
+    opacity: 0;
+    filter: blur(2px) brightness(1.6);
+}
+
+.terminal-loader-screen {
+    flex: 1;
+    overflow: hidden;
+    padding: 28px 32px;
+    font-size: 15px;
+    line-height: 1.55;
+    text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+@media (max-width: 599.98px) {
+    .terminal-loader { height: clamp(380px, 65svh, 560px); }
+    .terminal-loader-screen {
+        padding: 20px 18px;
+        font-size: 12px;
+    }
+}
+
+.terminal-line {
+    font-family: inherit;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: inherit;
+    animation: terminal-line-in 0.08s linear;
+}
+
+.terminal-prompt { font-weight: 700; }
+.terminal-line.tone-dim { opacity: 0.55; }
+.terminal-line.tone-ok { font-weight: 700; }
+.terminal-line.tone-bright {
+    font-weight: 700;
+    text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+.terminal-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+    animation: terminal-blink 1s steps(1) infinite;
+}
+
+.terminal-loader-hint {
+    position: absolute;
+    right: 20px;
+    bottom: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    opacity: 0.4;
+}
+
+@keyframes terminal-blink {
+    50% { opacity: 0; }
+}
+
+@keyframes terminal-line-in {
+    from { opacity: 0; }
+}

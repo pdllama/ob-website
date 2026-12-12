@@ -9,9 +9,35 @@
 
 .card-area {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 300px));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     /* grid-template-columns: 1fr 1fr; */
     justify-content: center;
     place-items: center;
     gap: 0.5rem;
+}
+
+.card-glow-tertiary {
+    border: 1px solid color-mix(in srgb, var(--tertiary) 70%, transparent);
+    box-shadow:
+        0 0 14px color-mix(in srgb, var(--tertiary) 35%, transparent),
+        inset 0 0 10px color-mix(in srgb, var(--tertiary) 15%, transparent);
+}
+
+/* glowing divider between the card image and body, matches .card-glow-tertiary */
+.card-divider-glow-tertiary {
+    border-top: 1px solid color-mix(in srgb, var(--tertiary) 70%, transparent);
+    box-shadow:
+        0 -8px 12px -8px color-mix(in srgb, var(--tertiary) 50%, transparent),
+        inset 0 8px 12px -8px color-mix(in srgb, var(--tertiary) 25%, transparent);
+}
+
+/* featured cards sit side by side from md up, so the divider moves to the body's left edge */
+@media (min-width: 48rem) {
+    .card-divider-glow-tertiary.card-divider-left-md {
+        border-top: none;
+        border-left: 1px solid color-mix(in srgb, var(--tertiary) 70%, transparent);
+        box-shadow:
+            -8px 0 12px -8px color-mix(in srgb, var(--tertiary) 50%, transparent),
+            inset 8px 0 12px -8px color-mix(in srgb, var(--tertiary) 25%, transparent);
+    }
 }

@@ -1,0 +1,18 @@
+/* ---------- top section ---------- */
+
+/*
+ * The glow follows the image's box rather than its pixels (box-shadow, not drop-shadow),
+ * so circular images with see-through areas still get a full round glow.
+ */
+.project-image-glow {
+    border-radius: 50%;
+    box-shadow: 0 0 28px 2px color-mix(in srgb, var(--tertiary) 45%, transparent);
+}
+
+/* below 1000px the -banner image is shown as a plain full-width banner: no rounding, no glow (see projectimage.tsx) */
+@media (max-width: 999.98px) {
+    .project-image-glow.has-banner {
+        border-radius: 0;
+        box-shadow: none;
+    }
+}

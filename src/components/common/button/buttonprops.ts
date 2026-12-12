@@ -11,6 +11,7 @@ type CommonButtonProps = {
     y_padding: string
     classes:string
     no_relative:boolean
+    pressed: boolean //for toggle buttons, sets aria-pressed
 }
 
 
@@ -24,6 +25,7 @@ export type TextButtonProps = CommonButtonProps & {
 
 export type ButtonLinkProps = Omit<TextButtonProps, 'onClick' |'text_type'> & {
     to: string
+    new_tab: boolean //opens the link in a new tab (for external sites)
 }
 
 type ButtonWrapperHoverStyles = {

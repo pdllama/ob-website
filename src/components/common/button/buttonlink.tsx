@@ -5,7 +5,7 @@ export default function ButtonLink({
   bg_color=null, color='white', hover_color='accent', size='md',
   x_padding='px-[32px]', y_padding='py-[8px]',
   data_name="Button", children, borderless=false,
-  classes="", no_relative=false, to
+  classes="", no_relative=false, to, new_tab=false
 }:Partial<ButtonLinkProps>
 ) {
     const border_styles = borderless ? '' : `border-[2px] border-solid border-${color} border-holder rounded`
@@ -27,7 +27,7 @@ export default function ButtonLink({
       <div className="flex flex-row items-center justify-center">
         <div className={`content-stretch flex items-center justify-center relative`}>
             <Typography type={"body2"} classes={`${borderless ? `${hover_color}-focus` : ''} ${hover_color}-hover hover-color-transition ${y_padding}`}>
-                <a className={`z-5 size-full ${x_padding} ${y_padding}`} href={to}>{children}</a>
+                <a className={`z-5 size-full ${x_padding} ${y_padding}`} href={to} {...(new_tab ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{children}</a>
             </Typography>
         </div>
       </div>

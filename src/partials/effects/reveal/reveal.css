@@ -1,0 +1,50 @@
+/*
+ * Scroll reveal: put `reveal` on a container (add `is-visible` when it enters view, see usereveal.ts).
+ * Uses the same motion and timing as the homepage hero's smooth-in / smooth-in-late (root.css):
+ * hidden for the first half, then fades in while sliding down into place.
+ * - `reveal-item`: 1s, like smooth-in.
+ * - `reveal-item-late`: 2s, like smooth-in-late.
+ * - `reveal-children-late`: every direct child gets reveal-item-late.
+ */
+
+@keyframes reveal-in {
+    0% {
+        opacity: 0%;
+        bottom: 100px;
+    }
+    50% {
+        opacity: 0%;
+    }
+    100% {
+        opacity: 100%;
+        bottom: 0px;
+    }
+}
+
+.reveal .reveal-item,
+.reveal .reveal-item-late,
+.reveal .reveal-children-late > * {
+    position: relative;
+    opacity: 0;
+}
+
+.reveal.is-visible .reveal-item {
+    animation: reveal-in 0.5s forwards;
+}
+
+.reveal.is-visible .reveal-item-late,
+.reveal.is-visible .reveal-children-late > * {
+    animation: reveal-in 1s forwards;
+}
+
+@keyframes reveal-fade {
+    to { opacity: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal.is-visible .reveal-item,
+    .reveal.is-visible .reveal-item-late,
+    .reveal.is-visible .reveal-children-late > * {
+        animation: reveal-fade 0.3s forwards;
+    }
+}

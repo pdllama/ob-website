@@ -6,7 +6,7 @@ export default function Button({
   bg_color=null, color='white', hover_color='accent', size='md', text_type='button',
   x_padding='px-[32px]', y_padding='py-7px',
   data_name="Button", children, borderless=false,
-  classes="", no_relative=false,
+  classes="", no_relative=false, pressed,
   onClick=()=>{}}:Partial<TextButtonProps>
 ) {
 
@@ -23,6 +23,7 @@ export default function Button({
         `
       } 
       data-name={data_name} 
+      aria-pressed={pressed}
       onClick={onClick}
     >
       <div aria-hidden="true" className={`absolute ${border_styles} ${borderless ? '' : `${hover_color}-focus`} inset-0`} />

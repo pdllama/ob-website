@@ -1,0 +1,103 @@
+/* ---------- project details (the long-form section under the overview band) ---------- */
+
+/* body copy: slightly dimmed white so <Highlight> (full white, bold) stands out */
+.detail-paragraph {
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.65; /* set here, not with leading-*: the unlayered `p { line-height }` in index.css beats Tailwind utilities */
+}
+
+.detail-paragraph strong {
+    color: white;
+    font-weight: 600;
+}
+
+/* section heading: small accent index, then the title */
+.detail-index {
+    font-family: var(--mono);
+    color: var(--accent);
+    text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.detail-heading-rule {
+    height: 1px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--tertiary) 70%, transparent), transparent);
+}
+
+/* ---------- PointCards ---------- */
+
+.point-card {
+    border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+    background-color: color-mix(in srgb, var(--tertiary) 6%, transparent);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.point-card:hover {
+    border-color: color-mix(in srgb, var(--tertiary) 80%, transparent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--tertiary) 30%, transparent);
+    transform: translateY(-2px);
+}
+
+.point-card-title { line-height: 1.3; }
+
+/* card copy is a step smaller than the page's paragraphs */
+.point-card .detail-paragraph {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+@media (max-width: 1279px) {
+    .point-card .detail-paragraph { font-size: 16px; }
+}
+
+@media (max-width: 599px) {
+    .point-card .detail-paragraph { font-size: 14px; }
+}
+
+/* ---------- SectionProgress (sticky section tracker) ---------- */
+
+.section-progress {
+    background-color: color-mix(in srgb, var(--primary) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+}
+
+.section-progress-list {
+    scrollbar-width: none;
+}
+.section-progress-list::-webkit-scrollbar { display: none; }
+
+.section-progress-item {
+    font-family: var(--oxanium);
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.2s ease;
+}
+
+.section-progress-item:hover,
+.section-progress-item:focus-visible { color: white; }
+
+.section-progress-item.is-done { color: rgba(255, 255, 255, 0.75); }
+
+.section-progress-item.is-active {
+    color: var(--accent);
+    text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.section-progress-track {
+    height: 3px;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, white 12%, transparent);
+    overflow: hidden;
+}
+
+.section-progress-fill {
+    height: 100%;
+    background-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .point-card,
+    .point-card:hover { transition: none; transform: none; }
+}

@@ -14,10 +14,9 @@ export default function FlashingText({size="inherit", color='inherit', text="_",
     const [visible, setVisible] = useState(true);
 
     useEffect(() => {
-        setTimeout(() => {
-            setVisible(!visible)
-        }, 500)
-    }, [visible])
+        const interval = window.setInterval(() => setVisible(v => !v), 500)
+        return () => window.clearInterval(interval)
+    }, [])
 
 
     return (

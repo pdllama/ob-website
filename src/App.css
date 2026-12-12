@@ -78,6 +78,9 @@
 .bg-white {
   background-color: white;
 }
+.bg-transparent {
+  background-color: transparent;
+}
 
 .text-main {
   color: var(--primary);

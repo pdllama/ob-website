@@ -1,0 +1,91 @@
+/* ---------- headline: "Programmer. Artist. Wanderer." ---------- */
+
+/*
+ * Always one line: the full line is ~16.8em wide, so 5.8cqi (5.8% of the wrapping @container's width,
+ * see about.tsx) always fits, with a little room to spare. Capped at the site's 96px h1 size.
+ * Change the words in data/about.ts and the line width changes too: re-measure and adjust 5.8cqi.
+ */
+.about-headline {
+    font-size: min(5.8cqi, 96px);
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+/* the periods pick up the accent colour */
+.about-headline-dot {
+    color: var(--accent);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* each word slides in a beat after the previous one (delays set inline in about.tsx) */
+.reveal.is-visible .about-headline-word {
+    animation-fill-mode: both;
+}
+
+/* ---------- About Me ---------- */
+
+/* round photo with the same purple glow as the project images */
+.about-photo {
+    border-radius: 50%;
+    box-shadow: 0 0 28px 2px color-mix(in srgb, var(--tertiary) 45%, transparent);
+}
+
+/* paragraph copy: set here, not with leading-*: the unlayered `p { line-height }` in index.css beats Tailwind utilities */
+.about-paragraph {
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.65;
+}
+
+/* ---------- My Links ---------- */
+
+.link-card {
+    border: 1px solid color-mix(in srgb, var(--tertiary) 50%, transparent);
+    background-color: color-mix(in srgb, var(--tertiary) 6%, transparent);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.link-card:hover,
+.link-card:focus-visible {
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 5%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.link-card-icon {
+    color: white;
+    background-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.link-card:hover .link-card-icon,
+.link-card:focus-visible .link-card-icon {
+    color: var(--primary);
+    background-color: var(--accent);
+}
+
+.link-card-name { font-family: var(--orbitron); }
+
+.link-card-handle {
+    font-family: var(--oxanium);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.link-card-arrow {
+    color: rgba(255, 255, 255, 0.6);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.link-card:hover .link-card-arrow,
+.link-card:focus-visible .link-card-arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link-card, .link-card-arrow { transition: none; }
+    .link-card:hover, .link-card:focus-visible,
+    .link-card:hover .link-card-arrow, .link-card:focus-visible .link-card-arrow { transform: none; }
+}

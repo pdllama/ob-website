@@ -1,48 +1,35 @@
 import Button from "@/components/common/button/button";
-import CardArea from "@/components/common/card/cardarea";
-import ProjectCard from "@/components/common/card/sets/projectcard";
 import Typography from "@/components/common/typography/typography";
-import type { Project } from "@/types/projects";
-import projects from "@data/projects.json"
+import ProjectsListing from "@/routes/projects/projectslisting";
 import CodeBackground from "@/partials/effects/codebackground/codebackground";
 import { title_to_role } from "@/types/titles";
 import ChangingText from "@/partials/effects/texteffects/changingtext";
 import "./root.css"
 import { useNavigate } from "react-router";
+import useReveal from "@/partials/effects/reveal/usereveal";
 
 function ProjectsSection({}) {
 
+    const { ref, visible } = useReveal<HTMLElement>()
+
     return (
         <section 
-            className="
+            ref={ref}
+            className={`
+                reveal ${visible ? 'is-visible' : ''}
                 content-stretch flex flex-col 
                 
                 items-center justify-center py-[15px] relative
                 xl:px-[64px] xs:px-[30px] px-[24px] 
                 xs:pb-[20px] xs:pt-[80px] pt-[2rem]
-            " 
+            `} 
             data-name="Projects"
         >
-            <div className="content-stretch flex flex-col items-start justify-center gap-[16px] max-w-[1400px] size-full relative">
-                <div className="flex flex-col justify-center leading-[0] relative shrink-0 tracking-[-2.25px]">
+            <div className="content-stretch flex flex-col items-start justify-center gap-[24px] max-w-[1400px] size-full relative">
+                <div className="flex flex-col justify-center leading-[0] relative shrink-0 tracking-[-2.25px] reveal-item">
                     <Typography type='h2' color='tertiary'>Projects</Typography>
                 </div>
-                <CardArea data_name="Project Cards">
-                    {projects.map((p:any) => {
-                        const p_details = p as Project
-                        return (
-                            <ProjectCard 
-                                key={`${p_details.title}-card`}
-                                title={p_details.title}
-                                tags={p_details.tags}
-                                description={p_details.description}
-                                imgSrc={`${p_details.key}.png`}
-                                imgAlt={p_details.img_alt}
-                                navLink={`/projects/${p_details.key}`}
-                            />
-                        )
-                    })}
-                </CardArea>
+                <ProjectsListing filters={false}/>
             </div>
         </section>
     )
@@ -85,7 +72,9 @@ export default function Root({}) {
             </div>
             <div className="flex flex-col font-normal justify-center leading-[0] relative shrink-0 text-center tracking-[-1.08px] xs:px-[32px] px-[0px] max-w-[1000px] smooth-in-late">
                 <Typography type='body' classes='leading-[1.52]'>
-                    I’m a full stack developer with a penchant for visual design. Among being interested in different computer-related disciplines, I am currently learning UI design at the University of Ottawa to effectively allow software users to accomplish their goals.
+                    I’m a full stack developer with strong skills in front-end development and API design. 
+                    While I am interested in so many computer-related disciplines, 
+                    I am currently learning Computer Science at the University of Ottawa with hopes to become a cybersecurity expert.
                 </Typography>
             </div>
             <div className="content-stretch flex xs:flex-row flex-col gap-[30px] items-center justify-center relative shrink-0 smooth-in-late" data-name="Button Area">
@@ -101,9 +90,9 @@ export default function Root({}) {
                     bg_color='secondary' color='main' hover_color="tertiary" size='md' y_padding="py-[1rem]"
                     // classes="absolute left-[30px]" no_relative
                     data_name='Resume Button' 
-                    onClick={() => navigate('/resume')} 
+                    onClick={() => navigate('/about')} 
                 >
-                    Resume
+                    About Me
                 </Button>
             </div>
         </main>

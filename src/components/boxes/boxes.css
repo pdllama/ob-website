@@ -1,0 +1,106 @@
+/* ---------- InfoBoxArea: full-width band with marching dashed edges ---------- */
+
+.info-box-area {
+    background-color: color-mix(in srgb, var(--primary) 88%, transparent);
+    backdrop-filter: blur(8px);
+    animation: info-box-area-in 2s forwards; /* same timing as smooth-in-late: hidden for 1s, then fades in */
+}
+
+@keyframes info-box-area-in {
+    0%, 50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* the dashed edges: the top one marches left, the bottom one marches right */
+.info-box-area-dash {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    /*
+     * One 32px tile (18px dash + 14px gap) repeated across. The tile must be exactly one period:
+     * with a full-width tile, the seam where it wraps showed a dash that grew and then snapped short.
+     */
+    background-image: linear-gradient(
+        90deg,
+        var(--tertiary) 0 18px,
+        transparent 18px 32px
+    );
+    background-size: 32px 100%;
+    background-repeat: repeat-x;
+    /* dashes fade in at one edge and out at the other instead of popping in/out */
+    mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tertiary) 70%, transparent));
+    pointer-events: none;
+}
+
+.info-box-area-dash.dash-top {
+    top: 0;
+    animation: dash-left 1.2s linear infinite;
+}
+
+.info-box-area-dash.dash-bottom {
+    bottom: 0;
+    animation: dash-right 1.2s linear infinite;
+}
+
+/* 32px = one dash + one gap, so the loop is seamless */
+@keyframes dash-left {
+    from { background-position-x: 0; }
+    to { background-position-x: -32px; }
+}
+
+@keyframes dash-right {
+    from { background-position-x: 0; }
+    to { background-position-x: 32px; }
+}
+
+/* ---------- InfoBox ---------- */
+
+.info-box {
+    border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    background-color: color-mix(in srgb, var(--tertiary) 6%, transparent);
+}
+
+.tech-chip {
+    border: 1px solid color-mix(in srgb, white 25%, transparent);
+}
+
+/* developed skills (skillsbox.tsx): same chip shape, purple tint */
+.tech-chip.skill-chip {
+    border-color: color-mix(in srgb, var(--tertiary) 70%, transparent);
+    background-color: color-mix(in srgb, var(--tertiary) 18%, transparent);
+}
+
+/*
+ * 600px - 1000px: the boxes are stacked full width, so their contents get bigger to fill them.
+ * Plain CSS on purpose: .body2/.body3 (App.css) aren't in a Tailwind layer, so Tailwind classes can't override them.
+ */
+@media (min-width: 600px) and (max-width: 999.98px) {
+    .info-box {
+        padding: 24px;
+        gap: 16px;
+    }
+    .info-box-body .body2 {
+        font-size: 28px;
+    }
+    .info-box-body .body3 {
+        font-size: 20px;
+    }
+    .info-box-body .tech-chip {
+        padding: 6px 16px;
+    }
+}
+
+/* under 600px: the site-wide .body2 drops to 14px, smaller than the 16px labels, so lift the box data */
+@media (max-width: 599.98px) {
+    .info-box-body .body2 {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .info-box-area { animation: none; }
+    .info-box-area-dash.dash-top,
+    .info-box-area-dash.dash-bottom { animation: none; }
+}

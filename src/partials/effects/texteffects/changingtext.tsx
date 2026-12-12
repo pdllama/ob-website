@@ -1,7 +1,7 @@
 import Typography from "@/components/common/typography/typography"
 import type { appcolor } from "@/types/colors"
 import type { TypographyType } from "@/types/typography_types"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import FlashingText from "./flashingtext"
 
 
@@ -9,101 +9,96 @@ type ChangingTextProps = {
     texts: string[],
     text_type: TypographyType,
     color: appcolor,
-    classes:string,
-    stay_duration:number //seconds that a text stays as it is
-    empty_duration:number //seconds that the text stays empty for a little bit
+    classes: string,
+    stay_duration: number //seconds that a text stays as it is
+    empty_duration: number //seconds that the text stays empty for a little bit
+    type_speed: number //ms per character when typing
+    erase_speed: number //ms per character when erasing
+    erase_pause: number //ms to hesitate after deleting the first character
 }
 
-function writing_loop(text:string, set_text:(_:string) => void, set_typing:(_:boolean) => void, next_text:string, empty_duration: number, set_loop_toggle: (_:boolean) => void, loop_toggle:boolean) {
-    set_typing(true);
-    let sliced_text = text.slice(0, text.length-1);
-    set_text(sliced_text)
-
-    setTimeout(() => {
-        
-        for (let i = text.length-2; i >= 0; i--) {
-           
-            setTimeout(() => {
-                sliced_text = text.slice(0, i)
-                set_text(sliced_text)
-                if (i === 0) {
-                    set_typing(false);
-                    setTimeout(() => {
-                        set_typing(true);
-                        let curr_text = next_text[0];
-                        set_text(next_text[0])
-                        for (let i = 1; i < next_text.length; i++) {
-                            const c = next_text[i]
-                            setTimeout(() => {
-                                set_text(curr_text+c);
-                                curr_text += c;
-                                if (i === next_text.length-1) {
-                                    set_typing(false);
-                                    set_loop_toggle(!loop_toggle);
-                                }
-                            }, i*70)
-                        }
-                    }, empty_duration*1000)
-                }
-            }, ((text.length-1)*20)-i*20)
-            
-        }
-        
-    }, 500)
-
-}
-
-export default function ChangingText({texts=['placeholder'], text_type='body', color='accent', classes='', stay_duration=5, empty_duration=1}:Partial<ChangingTextProps>) {
+export default function ChangingText({
+    texts=['placeholder'], text_type='body', color='accent', classes='',
+    stay_duration=5, empty_duration=1, type_speed=70, erase_speed=20, erase_pause=500
+}:Partial<ChangingTextProps>) {
 
     const [text, set_text] = useState(texts[0])
     const [typing, set_typing] = useState(false)
-    const [loop_toggle, set_loop_toggle] = useState(false)
-    const [screen_width, set_screen_width] = useState(window.innerWidth)
 
-
-    const text_ref = useRef<HTMLHeadingElement|HTMLParagraphElement>(null)
-    const span_ref = useRef<HTMLSpanElement>(null)
-    const height_ref = useRef<number>(null)
-    const screen_width_ref = useRef<number>(null)
-
-    const idx_ref = useRef(1);
-
+    // texts is usually a fresh array each render, so restart only when its contents change
+    const texts_key = texts.join('\u0000')
 
     useEffect(() => {
+        if (texts.length < 2) return
 
-        window.addEventListener('resize', () => {
-            set_screen_width(window.innerWidth)
-            height_ref.current = null
-        })
+        const reduce_motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        let timer: number | undefined
+        let idx = 0
+        let shown = texts[0]
 
-        height_ref.current = text_ref.current!.clientHeight
-        screen_width_ref.current = window.innerWidth
-    }, [])
+        const wait = (ms: number, next: () => void) => { timer = window.setTimeout(next, ms) }
+        const show = (value: string) => { shown = value; set_text(value) }
 
-    useEffect(() => {
-
-        const next_text = texts[idx_ref.current]
-        idx_ref.current = idx_ref.current === texts.length-1 ? 0 : idx_ref.current+1
-
-        setTimeout(() => {
-            writing_loop(text, set_text, set_typing, next_text, empty_duration, set_loop_toggle, loop_toggle)
-        }, stay_duration*1000)
-
-    }, [loop_toggle])
-
-    useEffect(() => {
-        const max_height = span_ref.current!.getBoundingClientRect().height
-
-        if (!height_ref.current || height_ref.current < max_height) {
-            height_ref.current = max_height
+        const erase = () => {
+            if (shown.length === 0) {
+                set_typing(false)
+                wait(empty_duration * 1000, start_typing)
+                return
+            }
+            show(shown.slice(0, -1))
+            wait(erase_speed, erase)
         }
-    }, [screen_width, text, loop_toggle])
 
-    // const height_class = height_ref.current ? 
+        const start_typing = () => {
+            set_typing(true)
+            type()
+        }
+
+        const type = () => {
+            const target = texts[idx]
+            if (shown === target) {
+                set_typing(false)
+                wait(stay_duration * 1000, next_text)
+                return
+            }
+            show(target.slice(0, shown.length + 1))
+            wait(type_speed, type)
+        }
+
+        const next_text = () => {
+            idx = (idx + 1) % texts.length
+            if (reduce_motion) {
+                show(texts[idx])
+                wait(stay_duration * 1000, next_text)
+                return
+            }
+            // delete one character, then hesitate before erasing the rest, like a person would
+            set_typing(true)
+            show(shown.slice(0, -1))
+            wait(erase_pause, erase)
+        }
+
+        wait(stay_duration * 1000, next_text)
+        return () => {
+            window.clearTimeout(timer)
+            set_typing(false)
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [texts_key, stay_duration, empty_duration, type_speed, erase_speed, erase_pause])
 
     return (
-        <Typography type={text_type} color={color} classes={classes} ref={text_ref} raw_style={height_ref.current ? {height: `${height_ref.current}px`} : {}}>
-            <span ref={span_ref}>{text}</span><FlashingText text="|" force_visible={typing}/>
+        <Typography type={text_type} color={color} classes={classes}>
+            <span className="sr-only">{texts.join(' / ')}</span>
+            {/* Every text is stacked invisibly in the same grid cell so the heading
+                always reserves the height of the tallest one, at any screen width. */}
+            <span aria-hidden className="grid justify-items-center">
+                {texts.map((t) => (
+                    <span key={t} className="invisible [grid-area:1/1]">{t}|</span>
+                ))}
+                <span className="[grid-area:1/1]">
+                    {text}<FlashingText text="|" force_visible={typing}/>
+                </span>
+            </span>
         </Typography>
     )
 }
