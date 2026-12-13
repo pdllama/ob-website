@@ -14,7 +14,7 @@ const title_to_tag:Record<Titles, string> = {
 
 const title_to_role:Record<Titles, string> = {
     ['software_dev']: 'Software Developer',
-    ['cybersec']: 'Cybersecurity Student',
+    ['cybersec']: 'Cybersecurity Learner',
     ['ui_design']: 'UI / UX Designer'
 }
 
