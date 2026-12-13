@@ -1,21 +1,21 @@
 
 
 enum Titles {
-    ui='ui_design',
+    software='software_dev',
     sec='cybersec',
-    software='software_dev'
+    ui='ui_design'
 }
 
 const title_to_tag:Record<Titles, string> = {
-    ['ui_design']: 'UI Design',
+    ['software_dev']: 'Software',
     ['cybersec']: 'Cybersecurity',
-    ['software_dev']: 'Software'
+    ['ui_design']: 'UI Design'
 }
 
 const title_to_role:Record<Titles, string> = {
-    ['ui_design']: 'UI / UX Designer',
+    ['software_dev']: 'Software Developer',
     ['cybersec']: 'Cybersecurity Student',
-    ['software_dev']: 'Software Developer'
+    ['ui_design']: 'UI / UX Designer'
 }
 
 
